@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Позиционирование - Шахматы (Страница 2)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eee;
+            padding: 20px;
+        }
+
+        .menu {
+            background: #333;
+            margin-bottom: 20px;
+        }
+        .menu ul {
+            list-style: none;
+            display: flex;
+            padding: 0;
+        }
+        .menu li {
+            position: relative;
+        }
+        .menu li a {
+            display: block;
+            padding: 12px 20px;
+            color: white;
+            text-decoration: none;
+        }
+        .menu li a:hover {
+            background: orange;
+            transform: scale(1.1);
+            position: relative;
+            z-index: 10;
+        }
+        .menu li ul {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #555;
+            display: none;
+            width: 150px;
+        }
+        .menu li:hover ul {
+            display: block;
+        }
+        .menu li ul li a {
+            padding: 8px 15px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            border-bottom: 2px solid orange;
+            padding-bottom: 5px;
+        }
+
+        .figure-right {
+            float: right;
+            margin: 0 0 15px 20px;
+            width: 200px;
+            border: 1px solid #ccc;
+            padding: 5px;
+            background: #f9f9f9;
+            text-align: center;
+        }
+        .figure-right img {
+            width: 100%;
+            height: auto;
+            background: #ddd;
+        }
+        .fig-caption {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .columns {
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .column {
+            float: left;
+            width: 25%;
+            padding: 0 10px;
+            text-align: justify;
+        }
+
+        .content-text {
+            text-align: justify;
+            line-height: 1.5;
+        }
+
+        .demo {
+            margin-top: 30px;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 8px;
+            position: relative;
+            min-height: 280px;
+        }
+        .demo h3 {
+            margin-bottom: 10px;
+        }
+        .relative-block {
+            position: relative;
+            left: 30px;
+            top: 10px;
+            background: #3498db;
+            color: white;
+            padding: 10px;
+            width: 200px;
+            margin: 10px 0;
+        }
+        .absolute-container {
+            position: relative;
+            background: #ccc;
+            height: 100px;
+            margin: 15px 0;
+        }
+        .absolute-block {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: #e74c3c;
+            color: white;
+            padding: 8px;
+        }
+        .static-block {
+            background: #95a5a6;
+            padding: 8px;
+            margin: 5px 0;
+            color: white;
+        }
+        .zindex-demo {
+            position: relative;
+            height: 70px;
+            margin: 15px 0;
+        }
+        .z1, .z2, .z3 {
+            position: absolute;
+            width: 90px;
+            padding: 8px;
+            text-align: center;
+            border-radius: 5px;
+        }
+        .z1 {
+            background: #e74c3c;
+            z-index: 1;
+            top: 0;
+            left: 0;
+        }
+        .z2 {
+            background: #2ecc71;
+            z-index: 3;
+            top: 15px;
+            left: 40px;
+        }
+        .z3 {
+            background: #3498db;
+            z-index: 2;
+            top: 30px;
+            left: 80px;
+        }
+
+        .ad {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 220px;
+            background: #ff6600;
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid gold;
+            z-index: 100;
+        }
+        .ad button {
+            margin-top: 8px;
+            padding: 5px 12px;
+            background: gold;
+            border: none;
+            cursor: pointer;
+        }
+
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<div class="menu">
+    <ul>
+        <li><a href="index.html">Страница 2 (Шахматы)</a></li>
+        <li><a href="t2.html">Страница 3 (Фигуры)</a></li>
+        <li>
+            <a href="#">Шахматы</a>
+            <ul>
+                <li><a href="#">Правила</a></li>
+                <li><a href="#">Стратегия</a></li>
+                <li><a href="#">Тактика</a></li>
+            </ul>
+        </li>
+    </ul>
+</div>
+
+<div class="container">
+    <h1>♜ Шахматы — термины </h1>
+    
+    <div class="figure-right">
+        <img src="images/normboard.png" alt="шахматная доска">
+        <div class="fig-caption">Рис.1 — Шахматная доска </div>
+    </div>
+
+    <div class="content-text">
+        <p><strong>Шахматы</strong> — одна из древнейших интеллектуальных игр, сочетающая в себе спорт, науку и искусство.
+             Родиной шахмат считается Индия, где в V-VI веках появилась игра "чатуранга". Современные правила сформировались в XV веке в Европе. Сегодня шахматы признаны официальным видом спорта, проводятся чемпионаты мира, и игра насчитывает миллионы поклонников по всему миру. Цель игры — поставить <strong>мат</strong> королю противника, то есть создать ситуацию, когда король находится под боем и не может уйти от удара.</p>
+        <p style="margin-top: 12px;">Игра ведется на доске размером <strong>8×8 клеток</strong>, где каждый игрок начинает с 16 фигурами: 
+            король, ферзь, две ладьи, два слона, два коня и восемь пешек. Игроки делают ходы по очереди, белые начинают первыми. 
+            Побеждает тот, кто поставит мат королю соперника. Также возможна ничья — при пате, троекратном повторении позиции или соглашении сторон.</p>
+    </div>
+
+    <div class="columns">
+        <div class="column">
+            <strong>♛ Мат</strong><br>
+            Ситуация, когда король находится под шахом и нет никакого способа его защитить. Означает окончание игры и победу атакующего.
+        </div>
+        <div class="column">
+            <strong>♝ Пат</strong><br>
+            Ситуация, когда король не находится под шахом, но у игрока нет ни одного допустимого хода. Игра заканчивается ничьей.
+        </div>
+        <div class="column">
+            <strong>♞ Вилка</strong><br>
+            Тактический приём, когда одна фигура (чаще всего конь) атакует сразу две или более фигур противника.
+        </div>
+        <div class="column">
+            <strong>♜ Рокировка</strong><br>
+            Одновременный ход короля и ладьи. Король перемещается на две клетки к ладье, а ладья становится рядом с королём.
+        </div>
+    </div>
+
+    <div class="content-text">
+        <p><strong>Основные шахматные термины:</strong> <strong>дебют</strong> — начальная стадия партии (первые 10-15 ходов), 
+            <strong>миттельшпиль</strong> — середина игры, где разворачивается основная борьба, <strong>эндшпиль</strong> — заключительная стадия, 
+            когда на доске осталось мало фигур. <strong>Цугцванг</strong> — ситуация, когда любой ход игрока ухудшает его позицию.
+             <strong>Гамбит</strong> — жертва пешки или фигуры ради получения преимущества в развитии. <strong>Цейтнот</strong> — нехватка времени для обдумывания ходов.
+              Шахматная нотация — способ записи партий с помощью букв и цифр (например, 1.e4 e5).</p>
+    </div>
+
+    <div class="demo">
+        <h3>Типы позиционирования CSS (как фигуры на шахматной доске)</h3>
+        <div class="static-block">♙ position: static — пешка на своей стартовой позиции (нормальный поток)</div>
+        <div class="relative-block">♞ position: relative — конь сдвинулся относительно своей клетки (ход буквой "Г")</div>
+        <div class="absolute-container">
+             Шахматная доска (контейнер с position: relative)
+            <div class="absolute-block"> position: absolute </div>
+        </div>
+        <div class="zindex-demo">
+            <div class="z1">z-index:1 (пешка внизу)</div>
+            <div class="z2">z-index:3 (ферзь сверху)</div>
+            <div class="z3">z-index:2 (ладья посередине)</div>
+        </div>
+        <p style="font-size:12px; margin-top:50px;">♖ position: fixed — рекламный блок .<br>
+         </p>
+    </div>
+
+    <footer>
+        Практическая по позиционированию
+    </footer>
+</div>
+
+<div class="ad">
+    <strong>♜ Шахматная школа</strong><br>
+    Научись играть за 2 недели! Первый урок бесплатно<br>
+    <button>Записаться →</button>
+</div>
+
+</body>
+</html>

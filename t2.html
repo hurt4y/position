@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Позиционирование - Шахматы (Страница 3)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eee;
+            padding: 20px;
+        }
+
+        .menu {
+            background: #333;
+            margin-bottom: 20px;
+        }
+        .menu ul {
+            list-style: none;
+            display: flex;
+            padding: 0;
+        }
+        .menu li {
+            position: relative;
+        }
+        .menu li a {
+            display: block;
+            padding: 12px 20px;
+            color: white;
+            text-decoration: none;
+        }
+        .menu li a:hover {
+            background: orange;
+            transform: scale(1.1);
+            position: relative;
+            z-index: 10;
+        }
+        .menu li ul {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #555;
+            display: none;
+            width: 150px;
+        }
+        .menu li:hover ul {
+            display: block;
+        }
+        .menu li ul li a {
+            padding: 8px 15px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            border-bottom: 2px solid orange;
+            padding-bottom: 5px;
+        }
+
+        .figure-right {
+            float: right;
+            margin: 0 0 15px 20px;
+            width: 200px;
+            border: 1px solid #ccc;
+            padding: 5px;
+            background: #f9f9f9;
+            text-align: center;
+        }
+        .figure-right img {
+            width: 100%;
+            height: auto;
+            background: #ddd;
+        }
+        .fig-caption {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .columns {
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .column {
+            float: left;
+            width: 25%;
+            padding: 0 10px;
+            text-align: justify;
+        }
+
+        .content-text {
+            text-align: justify;
+            line-height: 1.5;
+        }
+
+        .chess-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .chess-table th, .chess-table td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+        .chess-table th {
+            background: orange;
+            color: white;
+        }
+        .chess-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .demo {
+            margin-top: 30px;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 8px;
+            position: relative;
+            min-height: 280px;
+        }
+        .demo h3 {
+            margin-bottom: 10px;
+        }
+        .relative-block {
+            position: relative;
+            left: 30px;
+            top: 10px;
+            background: #3498db;
+            color: white;
+            padding: 10px;
+            width: 200px;
+            margin: 10px 0;
+        }
+        .absolute-container {
+            position: relative;
+            background: #ccc;
+            height: 100px;
+            margin: 15px 0;
+        }
+        .absolute-block {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: #e74c3c;
+            color: white;
+            padding: 8px;
+        }
+        .static-block {
+            background: #95a5a6;
+            padding: 8px;
+            margin: 5px 0;
+            color: white;
+        }
+        .zindex-demo {
+            position: relative;
+            height: 70px;
+            margin: 15px 0;
+        }
+        .z1, .z2, .z3 {
+            position: absolute;
+            width: 90px;
+            padding: 8px;
+            text-align: center;
+            border-radius: 5px;
+        }
+        .z1 {
+            background: #e74c3c;
+            z-index: 1;
+            top: 0;
+            left: 0;
+        }
+        .z2 {
+            background: #2ecc71;
+            z-index: 3;
+            top: 15px;
+            left: 40px;
+        }
+        .z3 {
+            background: #3498db;
+            z-index: 2;
+            top: 30px;
+            left: 80px;
+        }
+
+        .ad {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 220px;
+            background: #ff6600;
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid gold;
+            z-index: 100;
+        }
+        .ad button {
+            margin-top: 8px;
+            padding: 5px 12px;
+            background: gold;
+            border: none;
+            cursor: pointer;
+        }
+
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<div class="menu">
+    <ul>
+        <li><a href="index.html">Страница 2 (Шахматы)</a></li>
+        <li><a href="t2.html">Страница 3 (Фигуры)</a></li>
+        <li>
+            <a href="#">Фигуры</a>
+            <ul>
+                <li><a href="#">Пешка</a></li>
+                <li><a href="#">Конь</a></li>
+                <li><a href="#">Слон</a></li>
+                <li><a href="#">Ладья</a></li>
+                <li><a href="#">Ферзь</a></li>
+                <li><a href="#">Король</a></li>
+            </ul>
+        </li>
+    </ul>
+</div>
+
+<div class="container">
+    <h1>♚ Шахматные фигуры — ходы и ценность</h1>
+    
+    <div class="figure-right">
+        <img src="images/normboard.png" alt="шахматные фигуры">
+        <div class="fig-caption">Рис.1 — Шахматная доска </div>
+    </div>
+
+    <div class="content-text">
+        <p>В шахматах используется <strong>6 видов фигур</strong>, каждая из которых ходит по-своему. Всего в начале партии у каждого игрока 16 фигур:
+             <strong>король, ферзь, две ладьи, два слона, два коня и восемь пешек</strong>.
+              Фигуры различаются по силе и ценности, что выражается в условных очках: пешка — 1 очко, конь и слон — по 3, ладья — 5, ферзь — 9 очков. Король не оценивается в очках, так как его потеря означает проигрыш партии.</p>
+        <p style="margin-top: 12px;">Знание того, как ходят фигуры — основа шахматной игры. 
+            Каждая фигура имеет свою траекторию движения: пешка ходит только вперёд, ладья — по прямым линиям, 
+            слон — по диагоналям, ферзь сочетает ходы ладьи и слона, конь ходит буквой "Г", а король — на одну клетку в любом направлении.
+             Понимание силы и слабости каждой фигуры помогает строить стратегию и тактику.</p>
+    </div>
+
+    <div class="columns">
+        <div class="column">
+            <strong>♟ Легкие фигуры</strong><br>
+            Конь и слон считаются лёгкими фигурами, их ценность примерно равна трём пешкам.
+             Конь может перепрыгивать через фигуры, слон ходит только по диагонали своего цвета.
+        </div>
+        <div class="column">
+            <strong>♜ Тяжелые фигуры</strong><br>
+            Ладья и ферзь — тяжёлые фигуры. Ладья (5 очков) ходит по горизонтали и вертикали.
+             Ферзь (9 очков) — самая сильная фигура, сочетает ходы ладьи и слона.
+        </div>
+        <div class="column">
+            <strong>♔ Король</strong><br>
+            Самая важная фигура. Ходит на одну клетку в любом направлении. 
+            Его нельзя оставить под боем (шахом). При потере короля партия заканчивается поражением.
+        </div>
+        <div class="column">
+            <strong>♟ Пешка</strong><br>
+            Единственная фигура, которая ходит и бьёт по-разному: вперёд на 1 клетку (с первой на 2),
+             а бьёт по диагонали. Дойдя до последней горизонтали, превращается в любую фигуру.
+        </div>
+    </div>
+
+    <table class="chess-table">
+        <thead>
+            <tr><th>Фигура</th><th>Символ (белые/чёрные)</th><th>Ценность (очки)</th><th>Особенности хода</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+            
+<td>Пешка</td><td>♙ / ♟</td><td>1</td><td>Вперёд на 1 (с первой позиции на 2), бьёт по диагонали. Превращается на последней горизонтали</td></tr>
+            <tr><td>Конь</td><td>♘ / ♞</td><td>3</td><td>Буквой "Г" (2 клетки в одном направлении, 1 в перпендикулярном). Перепрыгивает через фигуры</td></tr>
+            <tr><td>Слон</td><td>♗ / ♝</td><td>3</td><td>Только по диагонали. Каждый слон ходит по клеткам своего цвета</td></tr>
+            <tr><td>Ладья</td><td>♖ / ♜</td><td>5</td><td>По горизонтали и вертикали на любое число клеток. Участвует в рокировке</td></tr>
+            <tr><td>Ферзь</td><td>♕ / ♛</td><td>9</td><td>Самая сильная фигура. Ходит как ладья + слон (вертикаль, горизонталь, диагональ)</td></tr>
+            <tr><td>Король</td><td>♔ / ♚</td><td>∞</td><td>На 1 клетку в любом направлении. Нельзя ставить под шах. Участвует в рокировке</td></tr>
+        </tbody>
+    </table>
+
+    <footer>
+        Практическая по позиционированию
+    </footer>
+</div>
+
+<div class="ad">
+    <strong>♛ Шахматный клуб</strong><br>
+    Турниры, рейтинги, обучение от мастеров — первое занятие бесплатно<br>
+    <button>Присоединиться →</button>
+</div>
+
+</body>
+</html>
